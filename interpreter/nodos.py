@@ -1,5 +1,5 @@
 from errors.errores import ErrorDeEjecucion
-from ejecución import (es_numero, es_verdadero, nombre_tipo,
+from interpreter.ejecucion import (es_numero, es_verdadero, nombre_tipo,
                           ARITMETICA, ORDEN, IGUALDAD)
 
 # nodos de expresion
@@ -127,6 +127,10 @@ class Asignacion:
 
     def __repr__(self):
         return f"{self.nombre} = {self.expresion}"
+    
+    def ejecutar(self, ctx):
+        valor = self.expresion.evaluar(ctx)   # 1) calcular el lado derecho
+        ctx.asignar(self.nombre, valor)       # 2) guardarlo bajo ese nombre
 
 
 class Goto:
@@ -136,7 +140,9 @@ class Goto:
 
     def __repr__(self):
         return f"goto {self.etiqueta}"
-    
+
+    def ejecutar(self, ctx):
+        ctx.saltar(self.etiqueta, self.linea)
 
 class IfGoto:
     def __init__(self, condicion, etiqueta, linea):
@@ -146,6 +152,10 @@ class IfGoto:
 
     def __repr__(self):
         return f"if {self.condicion} goto {self.etiqueta}"
+    
+    def ejecutar(self, ctx):
+        if es_verdadero(self.condicion.evaluar(ctx)):
+            ctx.saltar(self.etiqueta, self.linea)
 
 
 class Accion:
