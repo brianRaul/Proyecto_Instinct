@@ -4,18 +4,6 @@ from elementos import TipoTerreno, TipoObjeto
 from catalogo import Catalogo, Mapa
 from errors.errores import ErrorDeCarga
 
-class ErrorDeCarga(Exception):
-    """Un archivo de terreno, objeto o mapa que no se pudo cargar."""
-    def __init__(self, archivo, mensaje, linea=None):
-        self.archivo = archivo
-        self.mensaje = mensaje
-        self.linea = linea
-        if linea is None:
-            super().__init__(f"{archivo}: {mensaje}")
-        else:
-            super().__init__(f"{archivo}, línea {linea}: {mensaje}")
-
-
 # La base oficial: exactamente estos valores.
 BASE_TERRENO = {"clase": "terreno", "nombre": "Grass", "char": ".",
                 "resource_max": 100, "regen": 2}
@@ -38,9 +26,9 @@ class Cargador:
     def _avisar(self, texto):
         self.mensajes.append(texto)
 
-    # ---------------------------------------------------------------
+ 
     # Punto de entrada
-    # ---------------------------------------------------------------
+
     def cargar(self, carpeta_base):
         carpeta = Path(carpeta_base)
 
@@ -56,9 +44,9 @@ class Cargador:
         self._cargar_mapas(carpeta / "maps", catalogo)
         return catalogo
 
-    # ---------------------------------------------------------------
+
     # Sección 1: leer un archivo
-    # ---------------------------------------------------------------
+   
     def _leer_lineas(self, ruta):
         try:
             with open(ruta, "r", encoding="utf-8-sig") as archivo:
@@ -69,12 +57,7 @@ class Cargador:
             raise ErrorDeCarga(ruta.name, f"no se pudo leer el archivo ({error.strerror})")
 
     def _palabras_sin_comentario(self, linea):
-        """Parte la línea en palabras y se queda con las que van ANTES del comentario.
-
-        Un comentario empieza en la primera palabra que comienza con '#', esté
-        donde esté. Única excepción: la palabra que sigue a 'char' es su VALOR,
-        y ese valor sí puede ser '#'.
-        """
+        
         palabras = []
         for posicion, palabra in enumerate(linea.split()):
             es_valor_de_char = (posicion == 1 and palabras[0] == "char")
@@ -84,7 +67,7 @@ class Cargador:
         return palabras
 
     def _leer_definicion(self, ruta, clase):
-        """Lee un .te o un .ob y devuelve un diccionario con sus datos."""
+        # Lee un .te o un .ob y devuelve un diccionario con sus datos.
         if clase == "terreno":
             claves = CLAVES_TERRENO
         else:
@@ -139,7 +122,7 @@ class Cargador:
         return datos
 
     def _leer_carpeta(self, carpeta, patron, clase):
-        """Lee todos los archivos de una carpeta. Devuelve [(archivo, datos)]."""
+        # Lee todos los archivos de una carpeta. Devuelve [(archivo, datos)].
         candidatos = []
         if not carpeta.is_dir():
             self._avisar(f"Aviso: no existe la carpeta '{carpeta.name}'")
@@ -154,11 +137,11 @@ class Cargador:
                 self._avisar(f"Error: {error}")
         return candidatos
 
-    # ---------------------------------------------------------------
+
     # Sección 2: los filtros, en este orden
-    # ---------------------------------------------------------------
+
     def _filtrar_base(self, candidatos):
-        """Quien use un nombre o un char de la base debe ser EXACTAMENTE la base."""
+        # Quien use un nombre o un char de la base debe ser EXACTAMENTE la base.
         sobrevivientes = []
         for archivo, datos in candidatos:
             if datos["clase"] == "terreno":
@@ -179,7 +162,7 @@ class Cargador:
         return sobrevivientes
 
     def _quitar_duplicados_identicos(self, candidatos):
-        """Dos archivos que dicen exactamente lo mismo no son un conflicto."""
+        # Dos archivos que dicen exactamente lo mismo no son un conflicto.
         vistos = []
         sobrevivientes = []
         for archivo, datos in candidatos:
@@ -192,7 +175,7 @@ class Cargador:
         return sobrevivientes
 
     def _archivos_en_conflicto(self, candidatos, clave, que):
-        """Archivos que comparten el mismo valor en 'clave' (nombre o char)."""
+        # Archivos que comparten el mismo valor en 'clave' (nombre o char).
         grupos = {}
         for archivo, datos in candidatos:  # para saber que archivos comparten el mismo nombre o char
             valor = datos[clave]
@@ -209,7 +192,7 @@ class Cargador:
         return rechazados
 
     def _quitar_conflictos(self, candidatos):
-        """Mismo nombre o mismo char: se rechazan TODOS los implicados."""
+        # Mismo nombre o mismo char: se rechazan TODOS los implicados.
         rechazados = self._archivos_en_conflicto(candidatos, "nombre", "el nombre")
         rechazados.update(self._archivos_en_conflicto(candidatos, "char", "el char"))
 
@@ -226,7 +209,7 @@ class Cargador:
         return False
 
     def _asegurar_base(self, candidatos):
-        """Si falta Grass o Rock, se usa la versión incorporada."""
+        # Si falta Grass o Rock, se usa la versión incorporada.
         resultado = list(candidatos)
         if not self._existe(resultado, "Grass"):
             self._avisar("Aviso: no hay un terreno Grass válido; se usa la versión incorporada")
@@ -236,9 +219,9 @@ class Cargador:
             resultado.append(("(incorporado)", dict(BASE_OBJETO)))
         return resultado
 
-    # ---------------------------------------------------------------
+
     # Sección 3: armar el catálogo
-    # ---------------------------------------------------------------
+
     def _armar_catalogo(self, candidatos):
         # La base va primero: así Grass es el "primer terreno declarado".
         bases = []
@@ -259,9 +242,9 @@ class Cargador:
                     datos["nombre"], datos["char"], datos["resource_max"]))
         return catalogo
 
-    # ---------------------------------------------------------------
+
     # Sección 4: los mapas
-    # ---------------------------------------------------------------
+
     def _leer_mapa(self, ruta, catalogo):
         lineas = []                                   # pares (nº de línea real, texto)
         for numero, linea in enumerate(self._leer_lineas(ruta), start=1):

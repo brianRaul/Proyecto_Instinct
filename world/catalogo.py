@@ -1,5 +1,5 @@
 class Mapa:
-    """Un mapa ya validado: su nombre y sus filas de caracteres."""
+    # Un mapa ya validado: su nombre y sus filas de caracteres.
     def __init__(self, nombre, filas):
         self.nombre = nombre
         self.filas = filas
@@ -8,7 +8,7 @@ class Mapa:
 
 
 class Catalogo:
-    """Todo lo que se cargó bien. Lo llena el Cargador y lo lee el resto."""
+    # Todo lo que se cargó bien. Lo llena el Cargador y lo lee el resto.
     def __init__(self):
         self.terrenos = {}            # nombre -> TipoTerreno (en orden de carga)
         self.objetos = {}             # nombre -> TipoObjeto
@@ -37,5 +37,5 @@ class Catalogo:
         return caracter in self._terreno_por_char or caracter in self._objeto_por_char
 
     def terreno_por_defecto(self):
-        """El primer terreno cargado: el que va debajo de los objetos."""
+        # El primer terreno cargado: el que va debajo de los objetos.
         return list(self.terrenos.values())[0]

@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 
 
 class TipoTerreno:
-    """Lo que dice un archivo .te: igual para todos los terrenos de ese tipo."""
+    #Lo que dice un archivo .te: igual para todos los terrenos de ese tipo.
     def __init__(self, nombre, caracter, reserva_max, regen):
         self.nombre = nombre
         self.caracter = caracter
@@ -11,7 +11,7 @@ class TipoTerreno:
 
 
 class TipoObjeto:
-    """Lo que dice un archivo .ob."""
+    # Lo que dice un archivo .ob.
     def __init__(self, nombre, caracter, reserva_max):
         self.nombre = nombre
         self.caracter = caracter
@@ -19,7 +19,7 @@ class TipoObjeto:
 
 
 class Elemento(ABC):
-    """Todo lo que ocupa una casilla: terreno, objeto o criatura."""
+    # Todo lo que ocupa una casilla: terreno, objeto o criatura.
     se_pisa = False
 
     def __init__(self, nombre, reserva):
@@ -31,7 +31,7 @@ class Elemento(ABC):
 
     @abstractmethod
     def debe_desaparecer(self):
-        """¿Hay que quitarlo del mapa al final del tick?"""
+        pass
 
 
 class Terreno(Elemento):
