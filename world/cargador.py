@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from elementos import TipoTerreno, TipoObjeto
-from catalogo import Catalogo, Mapa
+from world.elementos import TipoTerreno, TipoObjeto
+from world.catalogo import Catalogo, Mapa
 from errors.errores import ErrorDeCarga
 
 # La base oficial: exactamente estos valores.

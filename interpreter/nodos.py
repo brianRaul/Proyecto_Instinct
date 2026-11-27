@@ -131,6 +131,7 @@ class Asignacion:
     def ejecutar(self, ctx):
         valor = self.expresion.evaluar(ctx)   # 1) calcular el lado derecho
         ctx.asignar(self.nombre, valor)       # 2) guardarlo bajo ese nombre
+        return False
 
 
 class Goto:
@@ -143,6 +144,7 @@ class Goto:
 
     def ejecutar(self, ctx):
         ctx.saltar(self.etiqueta, self.linea)
+        return False    
 
 class IfGoto:
     def __init__(self, condicion, etiqueta, linea):
@@ -156,6 +158,7 @@ class IfGoto:
     def ejecutar(self, ctx):
         if es_verdadero(self.condicion.evaluar(ctx)):
             ctx.saltar(self.etiqueta, self.linea)
+        return False
 
 
 class Accion:
@@ -167,6 +170,10 @@ class Accion:
     def __repr__(self):
         args = ", ".join(repr(a) for a in self.argumentos)
         return f"{self.nombre}({args})"
+    
+    def ejecutar(self, ctx):
+        valores = [argumento.evaluar(ctx) for argumento in self.argumentos]
+        return ctx.realizar(self.nombre, valores, self.linea)   # True si gastó el turno
 
 
 class Programa:

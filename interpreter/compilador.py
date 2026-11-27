@@ -1,7 +1,7 @@
 #Compilar = lexer + parser + analizador semántico.
 from interpreter.analizador import analizar
-from parser import parsear_programa
-from lexer import tokenizar
+from interpreter.parser import parsear_programa
+from interpreter.lexer import tokenizar
 
 def compilar(codigo):                                   
     return analizar(parsear_programa( tokenizar(codigo)) ) # forma: lexer + parser  # significado: catálogo 

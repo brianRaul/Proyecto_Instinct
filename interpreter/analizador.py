@@ -8,7 +8,7 @@
 # lo clasificamos como error de EJECUCIÓN, así que lo detectará el intérprete.
 
 from interpreter.catalogo import ACCIONES, FUNCIONES, CONSTANTES, PERCEPCIONES
-from lexer import ErrorDeCompilacion
+from errors.errores import ErrorDeCompilacion
 
 
 class Analizador:

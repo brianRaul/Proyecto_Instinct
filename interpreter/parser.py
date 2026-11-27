@@ -1,5 +1,5 @@
 from errors.errores import ErrorDeCompilacion
-from nodos import (Numero, Cadena, Variable, Unaria, Binaria, Llamada,
+from interpreter.nodos import (Numero, Cadena, Variable, Unaria, Binaria, Llamada,
                    Asignacion, Accion, Goto, IfGoto, Programa)
 
 # GRAMÁTICA DEL LENGUAJE INSTINCT 
