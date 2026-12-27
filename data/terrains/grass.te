@@ -1,6 +1,6 @@
 # grass.te
-terrain Grassa
-char '
+terrain Grass
+char .
 resource_max 100
 regen 2 
   
