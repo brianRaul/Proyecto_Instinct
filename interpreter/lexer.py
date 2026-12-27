@@ -31,6 +31,8 @@ OPERADORES = {
     "!="
 }
 
+DIGITOS = "0123456789"
+
 class Lexer:
     def __init__(self, codigo):
         self.codigo = codigo
@@ -58,7 +60,7 @@ class Lexer:
         inicio = self.posicion
 
         while (self.posicion < len(self.codigo)
-               and self.codigo[self.posicion].isdigit()):
+                              and self.codigo[self.posicion] in DIGITOS):
             self.posicion += 1
 
         numero = int(self.codigo[inicio:self.posicion])
@@ -133,7 +135,7 @@ class Lexer:
                 tokens.append(self.leer_identificador())
 
             # 5. Leer números
-            elif caracter.isdigit():
+            elif caracter in DIGITOS:
                 tokens.append(self.leer_numero())
 
             # 6. Leer cadenas de texto
