@@ -1,4 +1,4 @@
 # rock.ob
 object Rock
-char = #
+char #
 resource_max 100
