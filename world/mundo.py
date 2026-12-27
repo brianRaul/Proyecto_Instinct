@@ -42,7 +42,6 @@ class Mundo:
         return self.casillas[y][x]      
 
     #Criaturas 
-
     def colocar(self, programa, x, y, vida=None):
         # Crea una criatura en x,y. Devuelve None si no se puede.
         casilla = self.casilla(x, y)
