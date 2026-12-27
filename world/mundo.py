@@ -9,7 +9,10 @@ class Mundo:
         self.ancho = mapa.ancho
         self.alto = mapa.alto
         # las criaturas que están vivas en el mapa
-        self.criaturas = []      
+        self.criaturas = []
+        self.rugidos = []              # los de este tick
+        self.rugidos_anteriores = []   # los que se pueden oír ahora
+        self.registro = []             # mensajes para mostrar (logs)
 
         # Lista de filas, y cada fila es una lista de casillas.
         self.casillas = []
@@ -42,6 +45,7 @@ class Mundo:
         return self.casillas[y][x]      
 
     #Criaturas 
+
     def colocar(self, programa, x, y, vida=None):
         # Crea una criatura en x,y. Devuelve None si no se puede.
         casilla = self.casilla(x, y)
@@ -70,6 +74,32 @@ class Mundo:
         criatura.y = y
         return True
 
+    #Efectos de las acciones 
+
+    def golpear(self, atacante, x, y, damage):
+        # Golpea la casilla (x, y). Devuelve False si está fuera del mapa.
+        casilla = self.casilla(x, y)
+        if casilla is None:
+            return False
+
+        objetivo = casilla.ocupante
+        # Sin ocupante, o si es su propia casilla (0, 0): se golpea el terreno.
+        if objetivo is None or objetivo is atacante:
+            casilla.terreno.recibir_dano(damage)
+        else:
+            objetivo.recibir_dano(damage)
+            # Una criatura sin vida desaparece al momento (sección 3.4).
+            # Un objeto agotado se quita al final del tick.
+            if objetivo in self.criaturas and objetivo.vida <= 0:
+                self.quitar(objetivo)
+        return True
+
+    def rugir(self, criatura, texto):
+        self.rugidos.append((criatura, criatura.x, criatura.y, texto))
+
+    def anotar(self, mensaje):
+        self.registro.append(mensaje)
+
     #Final de cada tick 
 
     def terminar_tick(self):
@@ -91,3 +121,7 @@ class Mundo:
                 # Aquí solo pueden quedar criaturas vivas u objetos.
                 if casilla.ocupante is not None and casilla.ocupante.debe_desaparecer():
                     casilla.ocupante = None
+
+        # Lo rugido en este tick se podrá oír en el siguiente.
+        self.rugidos_anteriores = self.rugidos
+        self.rugidos = []
