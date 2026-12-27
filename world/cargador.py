@@ -76,10 +76,10 @@ class Cargador:
         crudos = {}
         for numero, linea in enumerate(self._leer_lineas(ruta), start=1):
             partes = self._palabras_sin_comentario(linea)
-
-            if len(partes) == 0:            # línea vacía o solo comentario
+            # línea vacía o solo comentario
+            if len(partes) == 0:            
                 continue
-
+            # compruebo que tenga exactamente tamano 2
             if len(partes) != 2:
                 pista = ""
                 if len(partes) > 2 and partes[0] == "char" and partes[1] == "#":
