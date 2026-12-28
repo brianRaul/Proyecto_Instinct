@@ -1,36 +1,40 @@
-# Pruebas del Cargador. Se ejecutan con: python -m tests.test_cargador
-import tempfile
-from pathlib import Path
+# Pruebas de la clase Mundo. Se ejecutan con: python -m tests.test_mundo
 from world.cargador import Cargador
+from world.mundo import Mundo
+from interpreter.compilador import compilar_archivo
 
+catalogo = Cargador().cargar("data")
+mundo = Mundo(catalogo.mapas["Plain with rocks"], catalogo)
+hobbit = compilar_archivo("data/creatures/hobbit.ins")
 
-def escribir(carpeta, nombre, texto):
-    ruta = carpeta / nombre
-    ruta.parent.mkdir(parents=True, exist_ok=True)   # crea la subcarpeta si falta
-    ruta.write_text(texto, encoding="utf-8")
+# Colocar: sí sobre hierba; no sobre roca, fuera del mapa ni sobre otra criatura
+criatura = mundo.colocar(hobbit, 0, 0)
+assert criatura is not None
+assert mundo.colocar(hobbit, 3, 1) is None
+assert mundo.colocar(hobbit, -1, 0) is None
+assert mundo.colocar(hobbit, 0, 0) is None
 
+# Mover
+assert mundo.mover(criatura, 1, 0)
+assert mundo.casilla(0, 0).ocupante is None
+assert mundo.casilla(1, 0).ocupante is criatura
 
-# Los datos del proyecto cargan sin errores
-cargador = Cargador()
-catalogo = cargador.cargar("data")
-assert cargador.mensajes == []
-assert "Grass" in catalogo.terrenos
-assert "Rock" in catalogo.objetos
+# Final del tick: pierde vida, envejece y el terreno se regenera
+mundo.casilla(5, 5).terreno.recibir_dano(50)
+mundo.terminar_tick()
+assert criatura.vida == 59
+assert criatura.edad == 1
+assert mundo.casilla(5, 5).terreno.reserva == 52
 
-# Archivos malos, en una carpeta temporal que se borra sola al terminar
-with tempfile.TemporaryDirectory() as temporal:
-    base = Path(temporal)
-    escribir(base, "terrains/malo.te", "terrain Agua\nchar ~\nresource_max hola\nregen 1\n")
-    escribir(base, "maps/bueno.map", "Bueno\n..#\n")
-    escribir(base, "maps/malo.map", "Malo\n..Z\n")
+# Un objeto sin reserva desaparece
+mundo.casilla(3, 1).ocupante.recibir_dano(100)
+mundo.terminar_tick()
+assert mundo.casilla(3, 1).ocupante is None
 
-    cargador = Cargador()
-    catalogo = cargador.cargar(base)
+# Una criatura sin vida desaparece
+criatura.vida = 1
+mundo.terminar_tick()
+assert mundo.criaturas == []
+assert mundo.casilla(1, 0).ocupante is None
 
-    assert "Agua" not in catalogo.terrenos          # se rechaza el terreno malo
-    assert "Bueno" in catalogo.mapas                # lo demás sigue cargando
-    assert "Malo" not in catalogo.mapas             # char desconocido
-    assert "Grass" in catalogo.terrenos             # se usa la base incorporada
-    assert "Rock" in catalogo.objetos
-
-print("Todas las pruebas del cargador pasaron")
+print("Todas las pruebas de Mundo pasaron")
