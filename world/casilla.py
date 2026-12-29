@@ -9,5 +9,5 @@ class Casilla:
 
     @property
     def es_pisable(self):
-        """Indica si una criatura puede entrar en esta casilla."""
+        #Indica si una criatura puede entrar en esta casilla.
         return self.terreno.se_pisa and self.ocupante is None

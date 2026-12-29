@@ -18,7 +18,7 @@ class Criatura(Elemento):
         self.pc = programa.etiquetas["start"]
         self.espera = 0
 
-    # 'vida' y 'reserva' son el MISMO dato con dos nombres
+    # 'vida' y 'reserva' son el mismo dato con dos nombres
     @property
     def vida(self):
         return self.reserva

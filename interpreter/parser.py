@@ -481,5 +481,4 @@ class Parser:
         return Llamada(token_nombre.valor, argumentos, token_nombre.linea)
 
 def parsear_programa(codigo_tokenizado):
-    #Compila el texto de un archivo .ins completo y devuelve un Programa.
     return Parser(codigo_tokenizado).parsear_archivo()

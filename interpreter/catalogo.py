@@ -1,19 +1,7 @@
-"""Catálogo del lenguaje Instinct: los nombres que el lenguaje ya trae.
+from interpreter.acciones import REGISTRO
 
-Fuente: instinct.pdf, secciones 2.4 (acciones) y 2.6 (funciones, constantes, percepciones).
-Es solo DATOS. Para extender el lenguaje se añade una línea aquí y su clase en el intérprete.
-"""
-
-# Acciones: nombre -> número de argumentos
-ACCIONES = {
-    "wait": 1,
-    "move": 3,
-    "attack": 3,
-    "consume": 4,
-    "reproduce": 3,
-    "roar": 1,
-    "say": 1,
-}
+# nombre , número de argumentos se arma solo desde acciones.py
+ACCIONES = {nombre: accion.num_argumentos for nombre, accion in REGISTRO.items()}
 
 # Funciones usables dentro de expresiones: nombre -> número de argumentos
 FUNCIONES = {

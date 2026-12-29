@@ -15,6 +15,7 @@ class Catalogo:
         self.mapas = {}               # nombre -> Mapa
         self._terreno_por_char = {}   # carácter -> TipoTerreno
         self._objeto_por_char = {}    # carácter -> TipoObjeto
+        self.especies = {}            # nombre -> Programa
 
     def agregar_terreno(self, tipo):
         self.terrenos[tipo.nombre] = tipo

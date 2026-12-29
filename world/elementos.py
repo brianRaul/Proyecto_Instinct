@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 
 
 class TipoTerreno:
-    #Lo que dice un archivo .te: igual para todos los terrenos de ese tipo.
+    # Lo que dice un archivo .te: igual para todos los terrenos de ese tipo.
     def __init__(self, nombre, caracter, reserva_max, regen):
         self.nombre = nombre
         self.caracter = caracter
@@ -42,13 +42,15 @@ class Terreno(Elemento):
         self.tipo = tipo
 
     def recibir_dano(self, cantidad):
-        self.reserva = max(0, self.reserva - cantidad)   # nunca baja de 0
+        nueva = self.reserva - cantidad
+        # se mantiene entre 0 y el máximo de este terreno
+        self.reserva = max(0, min(nueva, self.tipo.reserva_max))
 
     def regenerar(self):
         self.reserva = min(self.reserva + self.tipo.regen, self.tipo.reserva_max)
 
     def debe_desaparecer(self):
-        return False                                     # el terreno siempre sigue
+        return False  # el terreno siempre sigue
 
 
 class Objeto(Elemento):
