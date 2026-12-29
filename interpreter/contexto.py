@@ -55,7 +55,7 @@ class Contexto:
             self.criatura.pc += 1
             termina = instruccion.ejecutar(self)
 
-        # Al llegar al final: el próximo turno empieza en start (sección 2.7).
+        # Al llegar al final: el próximo turno empieza en start.
         if self.criatura.pc >= len(instrucciones):
             self.criatura.pc = self.criatura.programa.etiquetas["start"]
             termina = True

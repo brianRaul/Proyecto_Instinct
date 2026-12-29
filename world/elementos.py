@@ -58,5 +58,9 @@ class Objeto(Elemento):
         super().__init__(tipo.nombre, tipo.reserva_max)
         self.tipo = tipo
 
+    def recibir_dano(self, cantidad):
+            # nunca pasa de su máximo
+            self.reserva = min(self.reserva - cantidad, self.tipo.reserva_max)
+
     def debe_desaparecer(self):
         return self.reserva <= 0
