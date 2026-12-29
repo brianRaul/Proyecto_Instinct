@@ -17,6 +17,7 @@ class Criatura(Elemento):
         self.variables = {}
         self.pc = programa.etiquetas["start"]
         self.espera = 0
+        self.objetivos = {}      # a quién está mirando (para los empates)
 
     # 'vida' y 'reserva' son el mismo dato con dos nombres
     @property

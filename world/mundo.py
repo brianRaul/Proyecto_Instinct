@@ -1,3 +1,5 @@
+import random
+
 from world.casilla import Casilla
 from world.elementos import Terreno, Objeto
 from world.criatura import Criatura
@@ -5,14 +7,16 @@ from world.criatura import Criatura
 
 class Mundo:
     # La cuadrícula donde ocurre la simulación.
-    def __init__(self, mapa, catalogo):
+    def __init__(self, mapa, catalogo, semilla=None):
+        self.azar = random.Random(semilla)
+        self.tick = 0
         self.ancho = mapa.ancho
         self.alto = mapa.alto
         # las criaturas que están vivas en el mapa
         self.criaturas = []
         self.rugidos = []              # los de este tick
         self.rugidos_anteriores = []   # los que se pueden oír ahora
-        self.registro = []             # mensajes para mostrar (logs)
+        self.registro = []             # mensajes para mostrar
 
         # Lista de filas, y cada fila es una lista de casillas.
         self.casillas = []
@@ -108,7 +112,7 @@ class Mundo:
             criatura.vida -= 1
             criatura.edad += 1
 
-        # Se quitan las muertas. Se recorre una COPIA de la lista
+        # Se quitan las muertas. Se recorre una copia de la lista
         # porque vamos borrando elementos de la original.
         for criatura in list(self.criaturas):
             if criatura.debe_desaparecer():
@@ -125,3 +129,5 @@ class Mundo:
         # Lo rugido en este tick se podrá oír en el siguiente.
         self.rugidos_anteriores = self.rugidos
         self.rugidos = []
+
+        self.tick += 1
